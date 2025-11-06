@@ -1,0 +1,185 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin: 30px;
+    font-family: 'League Spartan', sans-serif;
+}
+
+header h1 {
+    width: auto;
+    color: hsl(300, 43%, 22%);
+    text-align: center;
+    font-size: 2.5em;
+    line-height: 0.8em;
+    margin-bottom: 20px;
+}
+
+header p {
+    color: hsl(303, 10%, 53%);
+    font-weight: 600;
+    font-size: 1.1em;
+    width: auto;
+    text-align: center;
+    line-height: 1.4em;
+}
+
+.ratings ul li {
+    background-color: hsl(300, 24%, 96%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.rate {
+    text-align: center;
+}
+
+.stars {
+    display: flex;
+    gap: 10px;
+}
+
+.ratings ul li span {
+    font-weight: 800;
+    color: hsl(300, 43%, 22%);
+}
+
+.reviews ul li {
+    background-color: hsl(300, 43%, 22%);
+    margin: 20px 0;
+    border-radius: 10px;
+    list-style-type: none;
+    padding: 30px;
+    color: white;
+    line-height: 1.3em;
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.review-user img {
+    border-radius: 50%;
+    width: 40px
+}
+
+.review-user h2 {
+    font-size: 1em;
+}
+
+.review-user span {
+    font-weight: 500;
+    color: hsl(333, 80%, 67%, 0.5);
+}
+
+.reviews li p {
+    font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+
+
+    body {
+        display: grid;
+        grid-template-columns: minmax(520px, 1fr) minmax(420px, 540px);
+        grid-template-areas:
+            "header  ratings"
+            "reviews reviews";
+        column-gap: 80px;
+        row-gap: 56px;
+        margin: 60px;
+        align-items: start;
+        justify-items: stretch;
+    }
+
+
+    header {
+        grid-area: header;
+    }
+
+    header h1 {
+        text-align: left;
+        font-size: clamp(2.6rem, 4vw, 3.25rem);
+        line-height: 1.1;
+        max-inline-size: 20ch;
+    }
+
+    header p {
+        text-align: left;
+        max-inline-size: 46ch;
+    }
+
+
+    .ratings {
+        grid-area: ratings;
+        align-self: start;
+    }
+
+    .ratings ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 16px;
+        max-inline-size: 420px;
+        margin-left: auto;
+    }
+
+    .ratings ul li {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 20px;
+        border-radius: 10px;
+        inline-size: 100%;
+    }
+
+
+    .ratings ul li:nth-child(2) {
+        margin-left: 24px;
+    }
+
+    .ratings ul li:nth-child(3) {
+        margin-left: 48px;
+    }
+
+
+    .reviews {
+        grid-area: reviews;
+    }
+
+    .reviews ul {
+        list-style: none;
+        margin: 0 0 -20px;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        align-items: start;
+    }
+
+    .reviews ul li:nth-child(1) {
+        position: relative;
+        top: -20px;
+    }
+
+    .reviews ul li:nth-child(3) {
+        position: relative;
+        top: 20px;
+    }
+}
